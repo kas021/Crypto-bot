@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Bot Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>Crypto Trading Bot</h1>
+                    <div class="bot-status">
+                        <span class="status-indicator" id="status-indicator"></span>
+                        <span id="bot-status-text">Running</span>
+                        <span class="separator">•</span>
+                        <span id="uptime">2d 14h 23m</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-metric">
+                        <span class="metric-label">Portfolio Value</span>
+                        <span class="metric-value" id="portfolio-value">£127.50</span>
+                    </div>
+                    <div class="header-metric">
+                        <span class="metric-label">Total Return</span>
+                        <span class="metric-value positive" id="total-return">+27.5%</span>
+                    </div>
+                    <div class="current-time" id="current-time"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-button active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-button" data-tab="strategy">Strategy Performance</button>
+            <button class="tab-button" data-tab="risk">Risk Management</button>
+            <button class="tab-button" data-tab="settings">Settings</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div class="tab-content active" id="dashboard">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Portfolio Value</h3>
+                        <div class="metric-value-large" id="dashboard-portfolio-value">£127.50</div>
+                        <div class="metric-change positive" id="dashboard-portfolio-change">+£27.50 (+27.5%)</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Win Rate</h3>
+                        <div class="metric-value-large" id="win-rate">68.4%</div>
+                        <div class="metric-subtitle">65/95 trades</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Daily P&L</h3>
+                        <div class="metric-value-large positive" id="daily-pnl">+£2.15</div>
+                        <div class="metric-subtitle">Today's performance</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Profit Factor</h3>
+                        <div class="metric-value-large" id="profit-factor">2.3</div>
+                        <div class="metric-subtitle">Gross profit / loss</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-section">
+                        <h3>Portfolio Performance</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="portfolio-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="trading-activity">
+                        <h3>Recent Trading Activity</h3>
+                        <div class="activity-list" id="activity-list">
+                            <!-- Trading activity will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="market-data-section">
+                    <h3>Market Data</h3>
+                    <div class="market-grid" id="market-grid">
+                        <!-- Market data will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy Performance View -->
+            <div class="tab-content" id="strategy">
+                <div class="strategy-header">
+                    <h2>Strategy Performance</h2>
+                    <div class="strategy-controls">
+                        <button class="btn btn--sm btn--secondary" id="refresh-strategies">Refresh Data</button>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-chart-section">
+                        <h3>Strategy Returns Comparison</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="strategy-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="strategy-controls-panel">
+                        <div class="strategy-item">
+                            <div class="strategy-header-item">
+                                <h4>Momentum Strategy</h4>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="momentum-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="strategy-stats">
+                                <div class="stat">Return: <span class="positive">+15.2%</span></div>
+                                <div class="stat">Trades: 45</div>
+                                <div class="stat">Win Rate: 68%</div>
+                            </div>
+                            <div class="strategy-settings">
+                                <div class="form-group">
+                                    <label class="form-label">RSI Period</label>
+                                    <input type="number" class="form-control" value="14" min="5" max="50">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Confidence Threshold</label>
+                                    <input type="range" class="form-control" min="0.1" max="1" step="0.1" value="0.6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-item">
+                            <div class="strategy-header-item">
+                                <h4>Mean Reversion</h4>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="mean-reversion-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="strategy-stats">
+                                <div class="stat">Return: <span class="positive">+8.7%</span></div>
+                                <div class="stat">Trades: 32</div>
+                                <div class="stat">Win Rate: 72%</div>
+                            </div>
+                            <div class="strategy-settings">
+                                <div class="form-group">
+                                    <label class="form-label">Bollinger Period</label>
+                                    <input type="number" class="form-control" value="20" min="10" max="50">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Confidence Threshold</label>
+                                    <input type="range" class="form-control" min="0.1" max="1" step="0.1" value="0.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-item">
+                            <div class="strategy-header-item">
+                                <h4>Volume Breakout</h4>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="volume-breakout-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="strategy-stats">
+                                <div class="stat">Return: <span class="positive">+3.6%</span></div>
+                                <div class="stat">Trades: 18</div>
+                                <div class="stat">Win Rate: 58%</div>
+                            </div>
+                            <div class="strategy-settings">
+                                <div class="form-group">
+                                    <label class="form-label">Volume Threshold</label>
+                                    <input type="number" class="form-control" value="2.0" min="1" max="5" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Confidence Threshold</label>
+                                    <input type="range" class="form-control" min="0.1" max="1" step="0.1" value="0.7">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Management View -->
+            <div class="tab-content" id="risk">
+                <h2>Risk Management</h2>
+                
+                <div class="risk-grid">
+                    <div class="risk-gauges">
+                        <h3>Risk Metrics</h3>
+                        <div class="gauge-grid">
+                            <div class="gauge-container">
+                                <h4>Portfolio Risk</h4>
+                                <div class="gauge" id="portfolio-risk-gauge">
+                                    <div class="gauge-fill"></div>
+                                    <div class="gauge-text">12/15</div>
+                                </div>
+                            </div>
+                            <div class="gauge-container">
+                                <h4>Daily Loss</h4>
+                                <div class="gauge" id="daily-loss-gauge">
+                                    <div class="gauge-fill"></div>
+                                    <div class="gauge-text">0.8/2.0</div>
+                                </div>
+                            </div>
+                            <div class="gauge-container">
+                                <h4>Position Count</h4>
+                                <div class="gauge" id="position-count-gauge">
+                                    <div class="gauge-fill"></div>
+                                    <div class="gauge-text">2/3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-settings">
+                        <h3>Risk Settings</h3>
+                        <div class="settings-grid">
+                            <div class="form-group">
+                                <label class="form-label">Max Position Size (%)</label>
+                                <input type="number" class="form-control" value="10" min="1" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stop Loss (%)</label>
+                                <input type="number" class="form-control" value="5" min="1" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Take Profit (%)</label>
+                                <input type="number" class="form-control" value="15" min="5" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Daily Loss Limit (£)</label>
+                                <input type="number" class="form-control" value="2.0" min="0.5" max="10" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Max Positions</label>
+                                <input type="number" class="form-control" value="3" min="1" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Portfolio Risk Limit</label>
+                                <input type="number" class="form-control" value="15" min="5" max="25">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="current-positions">
+                    <h3>Current Positions</h3>
+                    <div class="positions-table" id="positions-table">
+                        <!-- Positions will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div class="tab-content" id="settings">
+                <h2>Settings</h2>
+                
+                <div class="settings-sections">
+                    <div class="settings-section">
+                        <h3>Trading Configuration</h3>
+                        <div class="settings-grid">
+                            <div class="form-group">
+                                <label class="form-label">Paper Trading Mode</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="paper-trading-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Update Interval (seconds)</label>
+                                <select class="form-control">
+                                    <option value="15">15 seconds</option>
+                                    <option value="30" selected>30 seconds</option>
+                                    <option value="60">1 minute</option>
+                                    <option value="300">5 minutes</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Trading Symbols</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" checked> BTCGBP</label>
+                                    <label><input type="checkbox" checked> ETHGBP</label>
+                                    <label><input type="checkbox" checked> SOLGBP</label>
+                                    <label><input type="checkbox" checked> ADAGBP</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary" id="reset-balance-btn">Reset Paper Trading Balance</button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>API Configuration</h3>
+                        <div class="api-status">
+                            <div class="status-item">
+                                <span>Binance API</span>
+                                <span class="status status--success">Connected</span>
+                            </div>
+                            <div class="status-item">
+                                <span>Coinbase API</span>
+                                <span class="status status--success">Connected</span>
+                            </div>
+                            <div class="status-item">
+                                <span>CoinGecko API</span>
+                                <span class="status status--success">Connected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>System Settings</h3>
+                        <div class="settings-grid">
+                            <div class="form-group">
+                                <label class="form-label">Enable Logging</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Enable Alerts</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn--secondary">Export Trading History</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

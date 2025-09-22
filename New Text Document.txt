@@ -1,0 +1,10 @@
+# Download the bot files
+git clone <repository>
+cd crypto-trading-bot
+
+# Run automated installation
+chmod +x install.sh
+./install.sh
+
+# Start trading
+./start_bot.sh

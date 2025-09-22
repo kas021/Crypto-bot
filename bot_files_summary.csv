@@ -1,0 +1,11 @@
+File,Type,Size (chars),Description,Key Features
+crypto_bot.py,Main Application,4050,Main trading bot orchestrator with async trading loop,"Bot control, signal processing, trade execution, portfolio management"
+config.json,Configuration,1200,Complete bot configuration including strategies and risk settings,"Paper trading, risk management, strategy parameters, API settings"
+strategies.py,Core Module,15608,"Advanced trading strategies: Momentum, Mean Reversion, Volume Breakout","Multi-strategy analysis, confidence scoring, signal generation"
+indicators.py,Core Module,13251,"Technical indicators: RSI, MACD, Bollinger Bands, EMA, SMA","Real-time calculations, signal summaries, 20+ indicators"
+risk_management.py,Core Module,10791,Comprehensive risk management system,"Position sizing, stop-loss, take-profit, daily limits"
+data_collector.py,Core Module,14200,Real-time data collection from multiple APIs and WebSocket feeds,"CoinGecko API, Binance WebSocket, market data storage"
+web_interface.py,Web Dashboard,12874,Full-featured web dashboard with real-time monitoring,"Live portfolio tracking, trade history, performance metrics"
+requirements.txt,Dependencies,800,Python dependencies for complete bot functionality,"33 packages including Flask, pandas, numpy, TA-Lib"
+install.sh,Installation,4640,Automated installation script for Raspberry Pi,"System setup, dependencies, database initialization, systemd service"
+README.md,Documentation,9438,Comprehensive documentation with setup and usage guide,"51 sections, troubleshooting, performance examples"

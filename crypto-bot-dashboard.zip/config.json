@@ -1,0 +1,90 @@
+{
+  "paper_trading": {
+    "enabled": true,
+    "initial_balance": 100.0,
+    "currency": "GBP"
+  },
+  "bot": {
+    "update_interval": 30,
+    "max_concurrent_trades": 3,
+    "timezone": "Europe/London"
+  },
+  "trading": {
+    "symbols": [
+      "BTCGBP",
+      "ETHGBP",
+      "ADAGBP",
+      "SOLGBP",
+      "DOTGBP"
+    ],
+    "exchanges": [
+      "binance",
+      "coinbase"
+    ]
+  },
+  "strategies": {
+    "momentum": {
+      "enabled": true,
+      "rsi_period": 14,
+      "rsi_overbought": 70,
+      "rsi_oversold": 30,
+      "confidence_threshold": 0.6
+    },
+    "mean_reversion": {
+      "enabled": true,
+      "bollinger_period": 20,
+      "bollinger_std": 2,
+      "confidence_threshold": 0.5
+    },
+    "volume_breakout": {
+      "enabled": true,
+      "volume_threshold": 2.0,
+      "price_change_threshold": 0.02,
+      "confidence_threshold": 0.7
+    }
+  },
+  "risk_management": {
+    "max_position_size": 0.1,
+    "stop_loss_percentage": 0.05,
+    "take_profit_percentage": 0.15,
+    "max_daily_loss": 0.02,
+    "max_portfolio_risk": 0.15
+  },
+  "data_sources": {
+    "primary": "coingecko",
+    "backup": "coinmarketcap",
+    "websocket_feeds": [
+      "binance",
+      "coinbase"
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/crypto_bot.log",
+    "max_file_size": "10MB",
+    "backup_count": 5
+  },
+  "database": {
+    "path": "data/trades.db",
+    "backup_interval": 86400
+  },
+  "web_interface": {
+    "enabled": true,
+    "port": 8080,
+    "host": "0.0.0.0"
+  },
+  "alerts": {
+    "enabled": true,
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "username": "",
+      "password": ""
+    },
+    "webhook": {
+      "enabled": true,
+      "url": ""
+    }
+  }
+}
