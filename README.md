@@ -1,5 +1,8 @@
-# 🤖 Advanced Crypto Trading Bot for Raspberry Pi
+<div align="center">
+  <img src="icon.png" alt="Crypto Trading Bot Icon" width="200"/>
+</div>
 
+# 🤖 Advanced Crypto Trading Bot for Raspberry Pi
 A sophisticated cryptocurrency trading bot designed to run 24/7 on Raspberry Pi 4. Features multiple trading strategies, real-time market analysis, comprehensive risk management, and a beautiful web dashboard.
 
 ## 🌟 Features
@@ -34,268 +37,270 @@ A sophisticated cryptocurrency trading bot designed to run 24/7 on Raspberry Pi 
 - **Performance Tracking**: Comprehensive trade history
 - **Strategy Optimization**: Test before going live
 
-## 🛠️ Installation
+## 🛠️ Hardware Requirements
 
-### Prerequisites
-- Raspberry Pi 4 (recommended 4GB+ RAM)
-- Raspberry Pi OS (Bullseye or newer)
-- Internet connection
-- MicroSD card (16GB+)
+### Recommended Setup
+```
+Raspberry Pi 4 Model B (4GB+ RAM recommended)
+MicroSD Card (32GB+ Class 10)
+Reliable Power Supply (5V/3A)
+Cooling Solution (heatsinks/fan recommended)
+Ethernet Connection (WiFi supported but wired preferred)
+```
 
-### Quick Install
+### Minimum Requirements
+- Raspberry Pi 3B+ or newer
+- 2GB RAM
+- 16GB storage
+- Stable internet connection
+
+## 🚀 Quick Start
+
+### 1. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-repo/crypto-trading-bot
-cd crypto-trading-bot
+git clone https://github.com/kas021/Crypto-bot.git
+cd Crypto-bot
 
-# Run installation script
-chmod +x install.sh
-./install.sh
-```
-
-### Manual Installation
-```bash
-# Update system
-sudo apt update && sudo apt upgrade -y
-
-# Install dependencies
-sudo apt install -y python3 python3-pip python3-venv git sqlite3 build-essential
+# Install system dependencies
+sudo apt-get update
+sudo apt-get install python3-pip python3-venv
 
 # Create virtual environment
-python3 -m venv crypto_bot_env
-source crypto_bot_env/bin/activate
+python3 -m venv venv
+source venv/bin/activate
 
-# Install Python packages
+# Install Python dependencies
 pip install -r requirements.txt
-
-# Initialize database
-python3 -c "import sqlite3; import json; exec(open('setup_db.py').read())"
 ```
 
-## 🚀 Getting Started
+### 2. Configuration
+```bash
+# Copy example configuration
+cp config.example.py config.py
 
-### 1. Configuration
-Edit `config.json` to customize your trading preferences:
-
-```json
-{
-  "paper_trading": {
-    "enabled": true,
-    "initial_balance": 100.0,
-    "currency": "GBP"
-  },
-  "trading": {
-    "symbols": ["BTCGBP", "ETHGBP", "ADAGBP", "SOLGBP"],
-    "exchanges": ["binance", "coinbase"]
-  },
-  "strategies": {
-    "momentum": {
-      "enabled": true,
-      "confidence_threshold": 0.6
-    }
-  }
-}
+# Edit configuration file
+nano config.py
 ```
 
-### 2. Start Trading
+Update the following settings:
+- API keys (if using live trading)
+- Trading pairs
+- Risk parameters
+- Strategy selection
+
+### 3. Run in Paper Trading Mode
 ```bash
 # Start the bot
-./start_bot.sh
+python main.py --mode paper
 
-# Or use systemd service
-sudo systemctl start crypto-bot.service
+# Access web dashboard
+# Open browser to http://raspberry-pi-ip:5000
 ```
 
-### 3. Monitor Performance
-- **Web Dashboard**: http://your-pi-ip:8080
-- **Command Line**: `./status_bot.sh`
-- **Logs**: `tail -f logs/crypto_bot.log`
-
-## 📊 Trading Strategies Explained
+## 📊 Trading Strategies
 
 ### Momentum Strategy
-Follows the principle "the trend is your friend":
-- **RSI Analysis**: Identifies overbought/oversold conditions
-- **MACD Signals**: Detects trend changes and momentum
-- **EMA Crossovers**: Confirms trend direction
-- **Volume Confirmation**: Validates signals with volume
+Identifies and follows strong market trends using:
+- RSI (Relative Strength Index)
+- MACD (Moving Average Convergence Divergence)
+- EMA (Exponential Moving Average)
 
-### Mean Reversion Strategy
-Assumes prices return to their average:
-- **Bollinger Bands**: Identifies price extremes
-- **Statistical Analysis**: Mean distance calculations
-- **Volatility Adaptation**: Adjusts to market conditions
-- **Risk-Adjusted Entries**: Conservative position sizing
-
-### Volume Breakout Strategy
-Catches early momentum moves:
-- **Volume Surge Detection**: 2x+ normal volume
-- **Price Breakout Confirmation**: Price movement validation
-- **Support/Resistance**: Key level identification
-- **Early Entry Signals**: Get in before the crowd
-
-## 🛡️ Risk Management
-
-### Position Sizing
-- **Kelly Criterion**: Optimal position sizing
-- **Confidence Scaling**: Size based on signal strength
-- **Maximum Position**: 10% of portfolio per trade
-- **Minimum Trade Size**: £5 minimum order value
-
-### Stop Loss & Take Profit
-- **Automatic Execution**: No emotion-based decisions
-- **Trailing Stops**: Lock in profits as price moves
-- **Risk/Reward Ratios**: Minimum 1:2 risk/reward
-- **Adaptive Levels**: Adjust based on volatility
-
-### Portfolio Protection
-- **Daily Loss Limits**: Maximum 2% daily loss
-- **Maximum Drawdown**: 15% portfolio risk limit
-- **Diversification**: Maximum 3 concurrent positions
-- **Circuit Breakers**: Automatic shutdown on errors
-
-## 📱 Web Dashboard Features
-
-### Real-Time Monitoring
-- Live portfolio value and P/L
-- Active positions and recent trades
-- Market data for all tracked symbols
-- Bot status and system health
-
-### Performance Analytics
-- Win rate and profit factor
-- Sharpe ratio and maximum drawdown
-- Strategy performance comparison
-- Historical trade analysis
-
-### Control Interface
-- Start/stop trading strategies
-- Adjust risk parameters
-- View detailed logs
-- Export trade history
-
-## 📈 Performance Optimization
-
-### Strategy Tuning
-- **Backtesting**: Test on historical data
-- **Parameter Optimization**: Fine-tune indicators
-- **Confidence Thresholds**: Adjust entry criteria
-- **Multi-Timeframe**: Combine different timeframes
-
-### System Performance
-- **Database Optimization**: Efficient data storage
-- **Memory Management**: Optimized for Pi hardware
-- **CPU Usage**: Lightweight processing
-- **Network Efficiency**: Minimal API calls
-
-## 🔧 Advanced Configuration
-
-### API Integration
+**Configuration:**
 ```python
-# Add new exchange
-"exchanges": {
-    "kraken": {
-        "api_key": "your_key",
-        "api_secret": "your_secret",
-        "enabled": true
-    }
+MOMENTUM_CONFIG = {
+    'rsi_period': 14,
+    'rsi_overbought': 70,
+    'rsi_oversold': 30,
+    'macd_fast': 12,
+    'macd_slow': 26,
+    'macd_signal': 9
 }
 ```
 
-### Custom Strategies
+### Mean Reversion Strategy
+Trades on temporary price deviations:
+- Bollinger Bands
+- Standard deviation analysis
+- Support/resistance levels
+
+**Configuration:**
 ```python
-class CustomStrategy(BaseStrategy):
-    def analyze(self, market_data, indicators):
-        # Your custom logic here
-        return {
-            'action': 'BUY',
-            'confidence': 0.8,
-            'reasons': ['Custom signal triggered']
-        }
+MEAN_REVERSION_CONFIG = {
+    'bb_period': 20,
+    'bb_std': 2,
+    'entry_threshold': 0.02,
+    'exit_threshold': 0.01
+}
 ```
 
-### Alerts & Notifications
-```json
-{
-  "alerts": {
-    "email": {
-      "enabled": true,
-      "smtp_server": "smtp.gmail.com",
-      "username": "your@email.com"
-    },
-    "webhook": {
-      "enabled": true,
-      "url": "https://hooks.slack.com/your-webhook"
-    }
-  }
+### Volume Breakout Strategy
+Captures momentum shifts:
+- Volume spike detection
+- Price breakout confirmation
+- Trend strength analysis
+
+**Configuration:**
+```python
+VOLUME_BREAKOUT_CONFIG = {
+    'volume_threshold': 1.5,
+    'price_change_threshold': 0.02,
+    'confirmation_candles': 2
+}
+```
+
+## ⚠️ Risk Management
+
+### Position Sizing
+```python
+# Dynamic position sizing based on confidence
+position_size = account_balance * risk_percentage * confidence_score
+```
+
+### Stop Loss & Take Profit
+- **Stop Loss**: Automatic exit at predefined loss level
+- **Trailing Stop**: Follows price to lock in profits
+- **Take Profit**: Multiple levels for scaling out
+
+### Daily Loss Limits
+```python
+RISK_CONFIG = {
+    'max_daily_loss': 0.05,  # 5% max daily loss
+    'max_position_size': 0.1,  # 10% per position
+    'max_open_positions': 5,
+    'stop_loss_percentage': 0.02,
+    'take_profit_percentage': 0.04
+}
+```
+
+## 📊 Performance Monitoring
+
+### Key Metrics
+- **Win Rate**: Percentage of profitable trades
+- **Profit Factor**: Gross profit / Gross loss
+- **Sharpe Ratio**: Risk-adjusted return
+- **Maximum Drawdown**: Largest peak-to-trough decline
+- **Average Trade Duration**: Time in market
+
+### Dashboard Features
+- Real-time portfolio value
+- Open positions tracking
+- Trade history with P&L
+- Performance charts
+- Market data visualization
+
+## 📦 Project Structure
+```
+Crypto-bot/
+├── main.py              # Entry point
+├── config.py            # Configuration
+├── requirements.txt     # Dependencies
+├── strategies/          # Trading strategies
+│   ├── momentum.py
+│   ├── mean_reversion.py
+│   └── volume_breakout.py
+├── indicators/          # Technical indicators
+│   ├── rsi.py
+│   ├── macd.py
+│   └── bollinger.py
+├── data/                # Data handlers
+│   ├── coingecko.py
+│   ├── binance.py
+│   └── coinbase.py
+├── risk/                # Risk management
+│   ├── position_sizer.py
+│   └── stop_loss.py
+├── web/                 # Web dashboard
+│   ├── app.py
+│   └── templates/
+└── tests/               # Unit tests
+```
+
+## 🔧 Configuration Options
+
+### Trading Configuration
+```python
+# config.py
+
+# Trading pairs
+TRADING_PAIRS = ['BTC/USD', 'ETH/USD', 'BNB/USD']
+
+# Strategy selection
+ENABLED_STRATEGIES = ['momentum', 'mean_reversion']
+
+# Data source
+DATA_SOURCE = 'coingecko'  # or 'binance', 'coinbase'
+
+# Update interval (seconds)
+UPDATE_INTERVAL = 60
+
+# Paper trading settings
+PAPER_TRADING = {
+    'initial_balance': 100,
+    'currency': 'GBP',
+    'commission': 0.001  # 0.1%
+}
+```
+
+### Live Trading (Advanced)
+```python
+# NEVER commit API keys to git!
+# Use environment variables or secure key management
+
+API_CONFIG = {
+    'exchange': 'binance',
+    'api_key': os.environ.get('BINANCE_API_KEY'),
+    'api_secret': os.environ.get('BINANCE_API_SECRET'),
+    'testnet': True  # Start with testnet!
 }
 ```
 
 ## 🐛 Troubleshooting
 
 ### Common Issues
-1. **Bot Won't Start**: Check Python environment and dependencies
-2. **No Market Data**: Verify internet connection and API access
-3. **Database Errors**: Ensure SQLite permissions
-4. **High CPU Usage**: Reduce update frequency in config
 
-### Debug Mode
+**Bot not starting:**
 ```bash
-# Enable debug logging
-sed -i 's/"level": "INFO"/"level": "DEBUG"/' config.json
+# Check Python version (3.7+ required)
+python3 --version
 
-# View detailed logs
-tail -f logs/crypto_bot.log | grep DEBUG
+# Verify dependencies
+pip list
+
+# Check logs
+tail -f logs/bot.log
 ```
 
-### System Resources
+**Connection errors:**
+- Verify internet connection
+- Check API rate limits
+- Confirm API keys (for live trading)
+
+**High CPU usage:**
+- Increase update interval
+- Reduce number of trading pairs
+- Check for memory leaks
+
+**Dashboard not loading:**
 ```bash
-# Monitor system usage
-htop
+# Check if port 5000 is available
+sudo netstat -tulpn | grep 5000
 
-# Check disk space
-df -h
-
-# Memory usage
-free -h
+# Try different port
+python main.py --port 5001
 ```
 
-## 📊 Performance Metrics
+## 📚 Learning Resources
 
-### Example Results (Paper Trading)
-- **Initial Balance**: £100.00
-- **Final Balance**: £127.50
-- **Total Return**: +27.5%
-- **Win Rate**: 68%
-- **Profit Factor**: 2.3
-- **Max Drawdown**: -5.2%
-- **Sharpe Ratio**: 1.8
+### Documentation
+- [Installation Guide](docs/installation.md)
+- [Configuration Guide](docs/configuration.md)
+- [Strategy Development](docs/strategies.md)
+- [API Reference](docs/api.md)
 
-### Strategy Performance
-- **Momentum**: +15.2% (45 trades)
-- **Mean Reversion**: +8.7% (32 trades)
-- **Volume Breakout**: +3.6% (18 trades)
-
-## ⚠️ Important Disclaimers
-
-### Risk Warning
-- **No Guarantees**: Past performance doesn't predict future results
-- **Market Risk**: Cryptocurrency markets are highly volatile
-- **Technical Risk**: Software bugs or connectivity issues possible
-- **Regulatory Risk**: Comply with local trading regulations
-
-### Best Practices
-1. **Start Small**: Begin with paper trading
-2. **Monitor Closely**: Watch performance for first weeks
-3. **Gradual Scaling**: Slowly increase position sizes
-4. **Regular Reviews**: Analyze and optimize strategies
-5. **Stay Informed**: Keep up with market news and trends
-
-## 📚 Educational Resources
-
-### Learning Materials
-- **Technical Analysis**: RSI, MACD, Bollinger Bands guides
-- **Risk Management**: Position sizing and portfolio theory
+### Tutorials
+- **Crypto Trading Basics**: Understanding markets
+- **Technical Analysis**: Indicators and patterns
 - **Python Trading**: Algorithmic trading tutorials
 - **Market Psychology**: Understanding market behavior
 
